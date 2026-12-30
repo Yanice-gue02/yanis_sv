@@ -69,6 +69,7 @@ button{border:0;background:none;cursor:pointer;min-height:44px;border-radius:1re
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
 .tiles button{display:grid;place-items:center;align-content:center;gap:.5rem;min-height:8.2rem;padding:.8rem;color:var(--ink);font:400 1.35rem/1.15 Lalezar,"Baloo Bhaijaan 2",sans-serif;border-radius:1.4rem;box-shadow:0 5px 0 #00000030}
 .tiles button:active{transform:translateY(4px);box-shadow:0 1px 0 #00000030}.tiles .ic{width:2.7rem;height:2.7rem}
+.tiles.many{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}.tiles.many button{min-height:5.7rem;padding:.45rem .25rem;gap:.25rem;font-size:1.08rem;border-radius:1.1rem;box-shadow:0 4px 0 #00000030}.tiles.many .ic{width:1.9rem;height:1.9rem}.tiles .any{background:#fff;grid-auto-flow:column;justify-content:center}
 .opts{display:grid;gap:.55rem}
 .opts button{width:100%;min-height:3.3rem;padding:.55rem 1rem;background:#fff;color:var(--ink);font-weight:700;font-size:1.12rem;line-height:1.3;border-radius:1rem;text-align:start}
 .opts button[aria-pressed=true]{background:var(--sand);box-shadow:0 0 0 4px #fff}
@@ -3184,6 +3185,7 @@ const I = {
   x: '<path d="M18 6 6 18M6 6l12 12"/>', crown: '<path d="m12 6 4 6 5-4-2 10H5L3 8l5 4z"/>',
   mask: '<path d="M10 9v0M14 9v0M12 3a7 7 0 0 1 7 7v1h1a2 2 0 1 1 0 4h-1v3l2 3H11a6 6 0 0 1-6-5.800V15H4a2 2 0 0 1 0-4h1v-1a7 7 0 0 1 7-7M11 14h2a1 1 0 0 0-2 0"/>',
   eye: '<path d="M10 12a2 2 0 1 0 4 0 2 2 0 0 0-4 0M12 18q-5.400 0-9-6 3.600-6 9-6t8.700 5.600M15 18a3 3 0 1 0 6 0 3 3 0 1 0-6 0M20.200 20.200 22 22"/>',
+  dice: '<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM8.500 8.500v0M15.500 8.500v0M12 12v0M8.500 15.500v0M15.500 15.500v0"/>',
   heart: '<path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6a5 5 0 1 1 7.5 6.6"/>'
 };
 const many = n => n === 1 ? 'لاعب واحد' : n === 2 ? 'لاعبان' : `${n} لاعبين`;
@@ -3285,10 +3287,10 @@ const E = {
     if (G.n >= G.cfg.N) return E.finish();
     G.n++;
     const on = G.pl.filter(p => p.on), by = on[(G.n - 1 + G.g) % on.length];
-    const o = shuffle(G.cfg.cats).slice(0, 4);
+    const o = C.map(c => c.id).filter(id => G.cfg.cats.includes(id)); // toutes les catégories activées
     G.pk = { by: by.id, o };
     if (o.length === 1) return E.choose(o[0]);
-    E.phase('pick', 25);
+    E.phase('pick', 40);
   },
   choose(id) {
     const used = new Set(load('used', [])), all = B.filter(q => q.c === id), fresh = q => !G.seen.includes(q.i);
@@ -3456,8 +3458,8 @@ ${G ? '<button class="btn push stick" data-a="start">ابدأ اللعبة</butt
   pick() {
     const by = S.pk.by, my = by === me.id && !spect || G && G.local;
     return ['pick' + S.k, '#cc4b1c', `<div class="top"><span>السؤال ${S.n} من ${S.cfg.N}</span></div><div class="bar" data-l="bar" hidden><i></i></div>${my
-      ? `<div class="mid"><h1 class="c">${G && G.local ? `دور ${esc(P(by).n)}: أي فئة؟` : 'دورك: أي فئة؟'}</h1><div class="tiles">${S.pk.o.map(id => { const c = cat(id); return `<button data-a="pick" data-v="${id}" style="background:${c.c}">${ic(c.i)}${c.n}</button>`; }).join('')}</div></div>`
-      : `<div class="mid c"><div style="width:9rem;margin:auto">${av(P(by).a, 'look')}</div><div><h1>الدور على ${esc(P(by).n)}</h1><p>لاختيار الفئة</p></div><ul class="chips" style="justify-content:center">${S.pk.o.map(id => `<li class="pill" style="background:${cat(id).c}">${ic(cat(id).i)}${cat(id).n}</li>`).join('')}</ul></div>${force('اختيار عشوائي')}`}`];
+      ? `<div class="mid"><h1 class="c">${G && G.local ? `دور ${esc(P(by).n)}: أي فئة؟` : 'دورك: أي فئة؟'}</h1><div class="tiles${S.pk.o.length > 4 ? ' many' : ''}">${S.pk.o.map(id => { const c = cat(id); return `<button data-a="pick" data-v="${id}" style="background:${c.c}">${ic(c.i)}${c.n}</button>`; }).join('')}${S.pk.o.length > 4 ? `<button class="any" data-a="pick" data-v="?" style="grid-column:span ${3 - S.pk.o.length % 3}">${ic(I.dice)}عشوائي</button>` : ''}</div></div>`
+      : `<div class="mid c"><div style="width:9rem;margin:auto">${av(P(by).a, 'look')}</div><div><h1>الدور على ${esc(P(by).n)}</h1><p>لاختيار الفئة</p></div></div>${force('اختيار عشوائي')}`}`];
   },
   write() {
     const q = B[S.q], id = who();
@@ -3562,7 +3564,7 @@ const A = {
   async copy(b) { try { await navigator.clipboard.writeText(link()); b.textContent = 'تم النسخ'; } catch { b.textContent = link(); } setTimeout(() => { if (b.isConnected) b.textContent = 'انسخه'; }, 2500); },
   async share(b) { if (navigator.share) { try { await navigator.share({ title: 'زعما؟', text: `تعالوا نلعب «زعما؟». رمز الغرفة: ${code}`, url: link() }); } catch {} } else A.copy(b.nextElementSibling); },
   hand(b) { hand = S.k + '|' + b.dataset.v; render(); $('#lie')?.focus(); },
-  pick(b) { if (G && G.local) return E.choose(b.dataset.v); answer(b.dataset.v); },
+  pick(b) { const o = S.pk.o, v = b.dataset.v === '?' ? o[Math.random() * o.length | 0] : b.dataset.v; if (G && G.local) return E.choose(v); answer(v); },
   lie() {
     const e = $('#lie'), t = clean(e.value), q = B[S.q];
     if (!t) { $('#lerr').textContent = 'اكتب شيئًا أولًا.'; return e.focus(); }
