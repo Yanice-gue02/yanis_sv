@@ -3553,7 +3553,7 @@ ${G ? '<button class="btn push stick" data-a="start">يلا نبداو</button>'
     const q = B[S.q], id = who();
     if (G && G.local) { const nx = S.pl.find(p => !S.done.includes(p.id)); if (nx && hand !== S.k + '|' + nx.id) return V.pass(nx.id, "اكتب كذبتك، وما تخلّي حتى واحد يشوف l'écran."); }
     if (spect || did(id)) return ['wrote' + S.k, '#cc4b1c', `${top_(q)}<div class="mid"><p class="q">${mix(q.q)}</p>${spect ? '' : `<p class="c">كذبتك: <b>${mix(G ? G.lies[id] : mine.x)}</b></p>`}<p class="c" data-l="cnt"></p>${dots()}</div>${force()}`];
-    return ['write' + S.k + id, '#cc4b1c', `${top_(q)}<div class="mid">${fox('wink', FUR[P(id).a % 8], 's')}<p class="q">${mix(q.q)}</p><label class="set"><span class="c">اكتب كذبة يأمنوها ڨاع</span><input class="in c" id="lie" maxlength="44" dir="${kind(q) === 'ar' ? 'rtl' : 'ltr'}" placeholder="${HINT[kind(q)][0]}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><span class="c hint">${HINT[kind(q)][1]}</span></label><p class="err" id="lerr" aria-live="polite"></p></div><button class="btn push" data-a="lie">ابعث الكذبة</button><button class="link" data-a="idea">عاوني بكذبة</button>`];
+    return ['write' + S.k + id, '#cc4b1c', `${top_(q)}<div class="mid">${fox('wink', FUR[P(id).a % 8], 's')}<p class="q">${mix(q.q)}</p><label class="set"><span class="c">اكتب كذبة يأمنوها ڨاع</span><input class="in c" id="lie" maxlength="44" dir="${kind(q) === 'ar' ? 'rtl' : 'ltr'}" placeholder="${HINT[kind(q)][0]}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><span class="c hint">${HINT[kind(q)][1]}</span></label><p class="err" id="lerr" aria-live="polite"></p></div><button class="btn push" data-a="lie">ابعث الكذبة</button>`];
   },
   vote() {
     const q = B[S.q], id = who(), quiz = cat(q.c).quiz;
@@ -3666,7 +3666,6 @@ const A = {
     if (odd && warned !== w) { warned = w; $('#lerr').textContent = `كذبتك تبان! ${HINT[kind(q)][1]}. ولا عاود اضغط باش تبعثها هكا.`; return e.focus(); }
     lieMem = { q: S.q, r: S.rid, t }; store('lie', lieMem); answer(t);
   },
-  idea() { const q = B[S.q], e = $('#lie'), o = q.d.map(clean).filter(d => d !== e.value); e.value = o[Math.random() * o.length | 0]; $('#lerr').textContent = ''; },
   opt(b) { document.querySelectorAll('[data-a=opt]').forEach(x => x.setAttribute('aria-pressed', x === b)); draft = { k: S.k, x: +b.dataset.v }; const v = $('[data-a=vote]'); v.hidden = false; v.scrollIntoView({ block: 'nearest' }); },
   vote() { if (draft.k === S.k && draft.x != null) answer(draft.x); },
   fresh() { location.reload(); },
