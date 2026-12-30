@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>زعما؟ لعبة الخداع</title>
+<meta name="description" content="لعبة أسئلة وخداع بالعربية لأصحابك: كل واحد بهاتفه، والدخول برمز QR.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#c8373f">
+<meta property="og:title" content="زعما؟ لعبة الخداع">
+<meta property="og:description" content="اكتب كذبة مقنعة، واكشف كذبات أصحابك. ادخل بهاتفك، بلا حساب ولا تطبيق.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 106'%3E%3Cpath d='M30 56 9 5q33 10 46 39zM90 56l21-51Q78 15 65 44z' fill='%23ffc583'/%3E%3Cpath d='M60 34c28 0 42 22 36 40-6 18-22 28-36 28S30 92 24 74c-6-18 8-40 36-40z' fill='%23ffc583'/%3E%3Cpath d='M60 72c12-10 32-6 36 2-6 18-22 28-36 28S30 92 24 74c4-8 24-12 36-2z' fill='%23fff'/%3E%3Ccircle cx='42' cy='61' r='6' fill='%233a1030'/%3E%3Ccircle cx='78' cy='61' r='6' fill='%233a1030'/%3E%3Cellipse cx='60' cy='80' rx='6' ry='4' fill='%233a1030'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c8373f;--ink:#3a1030;--sand:#ffc583;--mint:#19c2b1;--deep:#04302c}
+*{box-sizing:border-box;min-width:0}
+html{height:100%;font-size:clamp(16px,.55vw + 13.8px,22px)}
+html.tv{font-size:clamp(17px,min(2.1vw,3.6vh),46px)}
+body{margin:0;height:100%;color-scheme:light;background:var(--bg,var(--red));color:#fff;font:500 1rem/1.5 "Baloo Bhaijaan 2",Tajawal,"Segoe UI",Tahoma,sans-serif;transition:background .35s;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,.d{font-family:Lalezar,"Baloo Bhaijaan 2",Tahoma,sans-serif;font-weight:400;line-height:1.12}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;min-height:44px;border-radius:1rem;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#app{max-width:34rem;min-height:100%;margin:auto;padding:1rem 1rem 1.2rem;display:flex;flex-direction:column;gap:.9rem}
+.btn{width:100%;padding:.7rem 1.1rem;background:var(--mint);color:var(--deep);font-weight:700;font-size:1.15rem;box-shadow:0 4px 0 #0b7a6f}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0b7a6f}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:0 4px 0 #e0b9b4}
+.link{padding:.4rem .8rem;text-decoration:underline;text-underline-offset:.3em;align-self:center}
+.push{margin-top:auto}.c{text-align:center}.sm{font-size:.92rem}.dim{color:#ffe3d8}
+.card{background:#fff;color:var(--ink);border-radius:1.4rem;padding:1rem}
+.err{background:#fff;color:#a3142a;border-radius:.8rem;padding:.5rem .8rem;font-weight:700}.err:empty{display:none}
+.ic{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.35em}
+.in{width:100%;border:0;border-radius:1rem;background:#fff;color:var(--ink);padding:.8rem 1rem;font-size:1.2rem;font-weight:700}
+.in::placeholder{color:#8d6f86;font-weight:500}
+.av{display:block;width:100%;border-radius:50%;overflow:hidden;aspect-ratio:1}
+.av svg{display:block;width:100%;height:100%}
+.home{padding-top:0}
+.home h1{font-size:5.6rem;text-align:center;line-height:.95;padding-top:1.4rem}
+.scene{display:block;width:100vw;margin-inline:calc(50% - 50vw);height:min(47vh,25rem);flex:none}
+.pl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem .5rem;text-align:center;font-size:.92rem;line-height:1.25}
+.pl.four{grid-template-columns:repeat(4,minmax(0,1fr))}.pl li{position:relative}.pl .av{width:min(78%,4.8rem);margin:0 auto .2rem}
+.pl .off{opacity:.45}.pl .free .av{border:2px dashed #ffb3a6}
+.pl b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.kick{position:absolute;top:-.6rem;inset-inline-end:-.2rem;min-height:44px;width:44px}
+.kick i{display:grid;place-items:center;width:1.5rem;height:1.5rem;margin:auto;border-radius:50%;background:var(--ink)}
+.kick .ic{width:1rem;height:1rem}
+.room{display:grid;justify-items:center;gap:.4rem;text-align:center;padding-top:1.5rem}
+.qr{width:min(58vw,13.5rem);display:block}
+.code{font:400 2.7rem/1 Lalezar,sans-serif;letter-spacing:.22em;margin-inline-start:.22em;direction:ltr}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.35rem}
+.seg button,.chips button{background:#a92832;font-weight:700}
+.seg button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--sand);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}.chips button{padding:.2rem .8rem;font-size:.95rem}
+.set{display:grid;gap:.5rem}.set h3{font-size:1rem}
+.avs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+.avs button{padding:.3rem;border-radius:50%}.avs button[aria-checked=true]{background:#fff}
+.top{display:flex;align-items:center;gap:.6rem;font-size:.95rem;font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:.4rem;border-radius:2rem;padding:.25rem .85rem;color:var(--ink);background:var(--sand)}
+.pill .ic{width:1.25em;height:1.25em}
+.bar{height:.5rem;border-radius:1rem;background:#00000033;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:#fff;border-radius:1rem;transition:width .3s linear}
+.q{font-size:1.65rem;font-weight:700;line-height:1.35;text-align:center;text-wrap:balance}
+.q.s{font-size:1.2rem}
+.mid{margin-block:auto;display:grid;gap:1rem}
+.fx{width:8.4rem;margin:auto;display:block}.fx.s{width:5.4rem}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.tiles button{display:grid;place-items:center;align-content:center;gap:.5rem;min-height:8.2rem;padding:.8rem;color:var(--ink);font:400 1.35rem/1.15 Lalezar,"Baloo Bhaijaan 2",sans-serif;border-radius:1.4rem;box-shadow:0 5px 0 #00000030}
+.tiles button:active{transform:translateY(4px);box-shadow:0 1px 0 #00000030}.tiles .ic{width:2.7rem;height:2.7rem}
+.opts{display:grid;gap:.55rem}
+.opts button{width:100%;min-height:3.3rem;padding:.55rem 1rem;background:#fff;color:var(--ink);font-weight:700;font-size:1.12rem;line-height:1.3;border-radius:1rem;text-align:start}
+.opts button[aria-pressed=true]{background:var(--sand);box-shadow:0 0 0 4px #fff}
+.opts button:disabled{background:#59304e;color:#e9cfe0;cursor:default}
+.opts small{display:block;font-weight:500;font-size:.85rem}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.dots li{width:3.1rem;text-align:center;font-size:.8rem;line-height:1.2;opacity:.45;transition:opacity .3s}.dots li.ok{opacity:1}
+.dots b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rv{opacity:0;transform:translateY(14px);animation:rv .45s var(--d,0s) forwards}@keyframes rv{to{opacity:1;transform:none}}
+.lie{background:#59304e;border-radius:1rem;padding:.55rem .9rem;line-height:1.4}.lie b{font-size:1.1rem}.lie p{font-size:.95rem;color:#ffdcea}
+.lie.z{display:flex;align-items:baseline;gap:.3rem .8rem;flex-wrap:wrap;padding:.3rem .9rem}.lie.z b{font-size:1rem}.lie.z p{font-size:.88rem}
+.lie .hit{color:var(--sand);font-weight:700}
+.true{background:var(--mint);color:var(--deep);border-radius:1.4rem;padding:.9rem 1rem;text-align:center}
+.true .d{font-size:2.1rem}.true p{line-height:1.4}
+.sc{display:grid;gap:.45rem}
+.sc li{display:grid;grid-template-columns:2.3rem 5.2rem minmax(0,1fr) auto;align-items:center;gap:.6rem;font-weight:700}
+.sc b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc .av{width:2.3rem}.sc span:not(.av){height:1.5rem;border-radius:.5rem;background:var(--sand);min-width:.4rem;transition:width .6s}
+.sc em{font-style:normal;font-variant-numeric:tabular-nums}.sc em small{color:var(--sand);font-size:.9rem}
+.pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:.5rem;text-align:center;font-weight:700}
+.pod .av{width:4.6rem;margin:0 auto .3rem}.pod div>i{display:grid;place-items:center;font:400 2rem/1 Lalezar,sans-serif;background:var(--sand);color:var(--ink);border-radius:1rem 1rem 0 0}
+.pod .w .av{width:6.2rem}.pod .w>.ic{width:2.6rem;height:2.6rem;color:var(--sand);fill:var(--sand);display:block;margin:0 auto -.4rem}
+.aw{display:grid;gap:.4rem}.aw li{display:flex;gap:.7rem;align-items:center;background:#a92832;border-radius:1rem;padding:.55rem .9rem;line-height:1.35}
+.aw .ic{width:1.8rem;height:1.8rem;color:var(--sand)}
+.net{position:sticky;top:0;z-index:5;background:var(--ink);text-align:center;border-radius:.8rem;padding:.4rem;font-weight:700}
+.cf{position:fixed;top:-5vh;width:.7rem;height:1.1rem;border-radius:2px;animation:cf var(--t) var(--w) linear infinite;pointer-events:none}@keyframes cf{to{transform:translateY(112vh) rotate(560deg)}}
+.lob{display:grid;gap:1.2rem}.stick{position:sticky;bottom:.9rem;z-index:3}
+@media(min-width:760px){.lob{grid-template-columns:1fr 1fr;gap:1.4rem;align-items:start}#app.wide{max-width:58rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.cf{display:none}}
+</style>
+</head>
+<body>
+<main id="app"><div class="mid c"><h1 style="font-size:5rem">زعما؟</h1><p>لحظة، نحضّر الأسئلة…</p></div></main>
+<script src="lib/qrcode.js"></script>
+<script src="net.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
