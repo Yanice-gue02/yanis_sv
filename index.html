@@ -2409,6 +2409,8 @@ var qrcode = function() {
   const RELAYS = window.ZAAMA_RELAYS || [
     'wss://broker.emqx.io:8084/mqtt',
     'wss://broker.hivemq.com:8884/mqtt',
+    'wss://mqtt.eclipseprojects.io/mqtt',
+    ['wss://public.cloud.shiftr.io/', 'public', 'public'],
     'wss://test.mosquitto.org:8081/mqtt'
   ];
   const enc = new TextEncoder(), dec = new TextDecoder();
@@ -2423,8 +2425,9 @@ var qrcode = function() {
   };
 
   class Relay {
-    constructor(url, onMsg, onChange) {
-      Object.assign(this, { url, onMsg, onChange, subs: new Set(), ok: false, dead: false, wait: 700 });
+    constructor(at, onMsg, onChange) {
+      const [url, user, pass] = [].concat(at);
+      Object.assign(this, { url, user, pass, onMsg, onChange, subs: new Set(), ok: false, dead: false, wait: 700 });
       this.open();
     }
     open() {
@@ -2434,7 +2437,7 @@ var qrcode = function() {
       try { ws = this.ws = new WebSocket(this.url, ['mqtt']); } catch { return this.retry(); }
       ws.binaryType = 'arraybuffer';
       const limit = setTimeout(() => { if (!this.ok) ws.close(); }, 9000);
-      ws.onopen = () => ws.send(pack(0x10, [...str('MQTT'), 4, 2, 0, 40, ...str('z' + rnd(14))]));
+      ws.onopen = () => ws.send(pack(0x10, [...str('MQTT'), 4, this.user ? 0xC2 : 2, 0, 40, ...str('z' + rnd(14)), ...(this.user ? [...str(this.user), ...str(this.pass)] : [])]));
       ws.onmessage = e => {
         buf = join(buf, new Uint8Array(e.data));
         for (;;) {
@@ -3364,7 +3367,7 @@ const E = {
 
 // ---------- liaison ----------
 function openHost(resume) {
-  mode = 'game'; spect = false;
+  mode = 'game'; spect = false; joinAt = Date.now();
   net = new ZNet(code, true);
   net.onData = E.hear; net.onChange = () => { if (net.up) E.show(); else live(); };
   setHash(code);
